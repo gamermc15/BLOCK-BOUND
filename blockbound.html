@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4a2c9a" />
+    <title>Blockbound — Overworld Relics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Blockbound home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>BLOCK<span class="brand-highlight">BOUND</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#summon">Summon</a>
+          <a class="nav-link" href="#collection">Collection <span class="collection-nav-count">0</span></a>
+          <a class="nav-link" href="#games">Games</a>
+          <a class="nav-link" href="#how-it-works">How to play</a>
+        </nav>
+        <div class="wallet" aria-label="Your gem balance and passive reward timer">
+          <span class="gem-icon" aria-hidden="true">◆</span>
+          <span id="gem-balance">1,000</span>
+          <span class="wallet-label">gems</span>
+          <span class="shard-label">✦ <span id="shard-balance">0</span></span>
+          <span class="wallet-timer">+10 in <span id="gem-countdown">10:00</span></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="summon">
+          <div class="hero-copy">
+            <div class="season-tag"><span class="live-dot"></span> SEASON 01 <span class="tag-divider">/</span> THE WILD FRONTIER</div>
+            <h1>THE WORLD<br />IS <span>YOURS</span><br />TO FIND.</h1>
+            <p>Every block has a story. Crack open a relic and see what the Overworld has been keeping.</p>
+            <a class="hero-link" href="#relic-draw">Explore the relics <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-art" aria-label="A pixel-art landscape with a mountain, tree, and glowing relic chest">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+            <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+            <div class="floating-spark spark-one">✦</div><div class="floating-spark spark-two">✧</div>
+            <div class="tree tree-one"><i></i><b></b></div><div class="tree tree-two"><i></i><b></b></div>
+            <div class="ground"></div>
+            <div class="chest-wrap"><div class="chest-glow"></div><div class="chest"><i></i><b></b><em></em></div></div>
+            <div class="art-caption"><span class="caption-line"></span> SOMEWHERE IN THE OVERWORLD</div>
+          </div>
+          <div class="hero-index"><span>01</span> — 04</div>
+        </section>
+
+        <section class="relic-section" id="relic-draw">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">A LITTLE LUCK. A LOT OF WONDER.</div>
+              <h2>OVERWORLD RELICS</h2>
+            </div>
+            <div class="odds-link"><span class="odds-dot"></span> Odds are always visible <span aria-hidden="true">↗</span></div>
+          </div>
+
+          <div class="summon-layout">
+            <div class="banner-card">
+              <div class="banner-topline"><span>LIMITED COLLECTION</span><span class="banner-timer"><span class="live-dot"></span> AVAILABLE NOW</span></div>
+              <div class="banner-content">
+                <div class="banner-text">
+                  <div class="banner-kicker">01 / THE WILD FRONTIER</div>
+                  <h3>Find your<br />next <em>favorite.</em></h3>
+                  <p>124 hand-picked discoveries from deep in the Overworld.</p>
+                  <div class="banner-rarities"><span class="rarity-chip legendary">LEGENDARY</span><span class="rarity-chip epic">EPIC</span><span class="rarity-chip rare">RARE</span></div>
+                </div>
+                <div class="featured-relic" aria-hidden="true">
+                  <div class="relic-halo"></div>
+                  <div class="featured-pixel"><span>✦</span></div>
+                  <div class="feature-label">#001 <b>STARFORGED PICK</b></div>
+                </div>
+              </div>
+              <div class="banner-bottom"><span>124 RELICS <b>·</b> 5 RARITY TIERS</span><span>NO DUPLICATE PROTECTION <b>·</b> DUPE REWARDS INCLUDED</span></div>
+            </div>
+
+            <aside class="summon-panel" aria-label="Summon relics">
+              <div class="panel-top">
+                <div class="eyebrow">YOUR NEXT DISCOVERY</div>
+                <div class="pull-odds-note"><span>Independent pull odds</span><b>NO GUARANTEES</b></div>
+              </div>
+              <div class="pull-actions">
+                <button class="pull-button" id="pull-one" type="button">
+                  <span class="pull-icon" aria-hidden="true">✦</span>
+                  <span class="pull-button-copy"><b>One relic</b><small>Single discovery</small></span>
+                  <span class="pull-price"><span class="gem-icon">◆</span> 100</span>
+                </button>
+                <button class="pull-button ten-pull" id="pull-ten" type="button">
+                  <span class="pull-icon" aria-hidden="true">✧</span>
+                  <span class="pull-button-copy"><b>Ten relics</b><small>Save 100 gems</small></span>
+                  <span class="pull-price"><span class="gem-icon">◆</span> 900</span>
+                </button>
+              </div>
+              <p class="panel-note">Ten independent pulls. No rarity is guaranteed.</p>
+              <div class="recent-pull" id="recent-pull">
+                <span class="recent-icon">↗</span>
+                <span><b>Your adventure starts here.</b><small>Your latest discovery will show up here.</small></span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="collection-section" id="collection">
+          <div class="collection-header">
+            <div><div class="eyebrow">YOUR PERSONAL MUSEUM</div><h2>THE COLLECTION <span id="collection-count">00 / 124</span></h2></div>
+            <div class="collection-tools">
+              <label class="sr-only" for="relic-search">Search your collection</label>
+              <input id="relic-search" type="search" placeholder="Find a relic..." autocomplete="off" />
+              <label class="sr-only" for="rarity-filter">Filter collection by rarity</label>
+              <select id="rarity-filter"><option value="all">All rarities</option><option value="Legendary">Legendary</option><option value="Epic">Epic</option><option value="Rare">Rare</option><option value="Uncommon">Uncommon</option><option value="Common">Common</option></select>
+              <span id="owned-summary">0 discovered</span>
+            </div>
+          </div>
+          <div class="collection-progress">
+            <span>Collection progress</span>
+            <div class="progress-track" role="progressbar" aria-label="Collection progress" aria-valuemin="0" aria-valuemax="124" aria-valuenow="0">
+              <span id="collection-progress-fill"></span>
+            </div>
+            <b id="collection-progress-value">0%</b>
+          </div>
+          <div class="collection-grid" id="collection-grid"></div>
+          <div class="empty-collection" id="empty-collection">
+            <div class="empty-chest" aria-hidden="true">▰</div>
+            <b>A few empty slots. For now.</b>
+            <span>Your relics will find a home here.</span>
+          </div>
+        </section>
+
+        <section class="games-section" id="games" aria-labelledby="games-title">
+          <div class="games-heading">
+            <div>
+              <div class="eyebrow">TAKE A QUICK DETOUR</div>
+              <h2 id="games-title">OVERWORLD ARCADE</h2>
+            </div>
+            <div class="games-controls">
+              <span class="games-count" id="games-count" aria-live="polite">01 / 04</span>
+              <button class="carousel-button" id="games-prev" type="button" aria-label="Previous games">←</button>
+              <button class="carousel-button" id="games-next" type="button" aria-label="Next games">→</button>
+            </div>
+          </div>
+          <div class="games-viewport">
+            <div class="games-track" id="games-track">
+              <article class="game-card">
+                <div class="game-art gem-rush-art" aria-hidden="true"><span class="game-art-label">ARCADE 01</span><span class="game-art-icon">💎</span><span class="game-art-spark">✦</span></div>
+                <div class="game-card-info">
+                  <div class="game-card-meta"><span>QUICK REFLEXES</span><span>⏱ 15 SEC</span></div>
+                  <h3>Gem Rush</h3>
+                  <p>Mine for 15 seconds. Each gem you mine earns 1 gem.</p>
+                  <button class="game-launch" type="button" data-game="gem-rush">PLAY GAME <span>→</span></button>
+                </div>
+              </article>
+              <article class="game-card">
+                <div class="game-art mob-match-art" aria-hidden="true"><span class="game-art-label">ARCADE 02</span><span class="mob-icon mob-one">🐸</span><span class="mob-icon mob-two">🐝</span><span class="mob-icon mob-three">🦊</span></div>
+                <div class="game-card-info">
+                  <div class="game-card-meta"><span>MEMORY MATCH</span><span>6 PAIRS</span></div>
+                  <h3>Mob Match</h3>
+                  <p>Find all six critter pairs. Each match earns 1 gem.</p>
+                  <button class="game-launch" type="button" data-game="mob-match">PLAY GAME <span>→</span></button>
+                </div>
+              </article>
+              <article class="game-card">
+                <div class="game-art trivia-art" aria-hidden="true"><span class="game-art-label">ARCADE 03</span><span class="trivia-question">?</span><span class="trivia-star">✦</span><span class="trivia-spark">✧</span></div>
+                <div class="game-card-info">
+                  <div class="game-card-meta"><span>KNOW YOUR BLOCKS</span><span>3 QUESTIONS</span></div>
+                  <h3>Overworld Quiz</h3>
+                  <p>Earn 3 gems for a right answer; a wrong answer costs 1.</p>
+                  <button class="game-launch" type="button" data-game="overworld-quiz">PLAY GAME <span>→</span></button>
+                </div>
+              </article>
+              <article class="game-card">
+                <div class="game-art snake-art" aria-hidden="true"><span class="game-art-label">ARCADE 04</span><span class="snake-art-body">▪ ▪ ▪ ▪</span><span class="snake-art-food">◆</span></div>
+                <div class="game-card-info">
+                  <div class="game-card-meta"><span>ARCADE CLASSIC</span><span>KEYBOARD + TOUCH</span></div>
+                  <h3>Creeper Snake</h3>
+                  <p>Collect glowing fruit, grow longer, and don't run into yourself.</p>
+                  <button class="game-launch" type="button" data-game="creeper-snake">PLAY GAME <span>→</span></button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="how-section" id="how-it-works">
+          <div class="how-heading"><div class="eyebrow">NO SURPRISES, JUST SURPRISES</div><h2>GOOD TO KNOW.</h2></div>
+          <div class="how-grid">
+            <article><span class="how-number">01</span><div class="how-icon">◆</div><h3>Spend your gems</h3><p>Each relic pull costs 100 gems. A ten-pull costs 900. You start with 1,000.</p></article>
+            <article><span class="how-number">02</span><div class="how-icon">✦</div><h3>Every pull has a chance</h3><p>Odds are shown below. Every pull is independent, with no pity system or rarity guarantees.</p></article>
+            <article><span class="how-number">03</span><div class="how-icon">↻</div><h3>Duplicates aren't wasted</h3><p>Already found it? Duplicates become 20 shards. Your collection saves on this device.</p></article>
+          </div>
+          <div class="odds-table-wrap">
+            <div class="odds-heading"><span>RELIC DROP RATES</span><span>PER PULL</span></div>
+            <div class="odds-row"><span><i class="rarity-swatch legendary"></i>Legendary</span><b>1%</b></div>
+            <div class="odds-row"><span><i class="rarity-swatch epic"></i>Epic</span><b>4%</b></div>
+            <div class="odds-row"><span><i class="rarity-swatch rare"></i>Rare</span><b>12%</b></div>
+            <div class="odds-row"><span><i class="rarity-swatch uncommon"></i>Uncommon</span><b>25%</b></div>
+            <div class="odds-row"><span><i class="rarity-swatch common"></i>Common</span><b>58%</b></div>
+            <div class="odds-footnote">Ten-pulls use the same listed odds for each of ten independent rolls. No rarity or pull-count guarantees.</div>
+          </div>
+        </section>
+      </main>
+
+      <footer><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>BLOCK<span class="brand-highlight">BOUND</span></span></a><span>AN UNOFFICIAL FAN-MADE COLLECTION GAME. NOT AFFILIATED WITH MOJANG OR MICROSOFT.</span><span>MADE FOR THE LOVE OF THE BLOCKS <b>♥</b></span><span class="creator-credit">MADE BY PURPLE GRAPE / GXRPEY · DO NOT COPY</span></footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="results-dialog" id="results-dialog" aria-labelledby="results-title">
+      <div class="results-head"><div><div class="eyebrow">THE OVERWORLD DELIVERS</div><h2 id="results-title">YOUR FINDS</h2></div><button class="close-button" id="close-results" type="button" aria-label="Close results">×</button></div>
+      <div class="results-grid" id="results-grid"></div>
+      <div class="results-footer"><span id="results-summary"></span><button class="done-button" id="done-results" type="button">KEEP EXPLORING <span>→</span></button></div>
+    </dialog>
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
+      <div class="results-head">
+        <div><div class="eyebrow">BLOCKBOUND ARCADE</div><h2 id="game-dialog-title">GAME TITLE</h2></div>
+        <button class="close-button" id="close-game" type="button" aria-label="Close game">×</button>
+      </div>
+      <div class="game-stage" id="game-stage"></div>
+    </dialog>
+  </body>
+</html>
